@@ -1,0 +1,34 @@
+{
+  "server": {
+    "port": 3000,
+    "secretKey": "change-this-in-production",
+    "enableDashboard": true
+  },
+  "logging": {
+    "level": "info",
+    "maxFiles": 10,
+    "maxSize": "10m"
+  },
+  "platforms": {
+    "bitlabs": {
+      "enabled": true,
+      "webhookPath": "/webhook/bitlabs"
+    },
+    "freecash": {
+      "enabled": true,
+      "webhookPath": "/webhook/freecash"
+    },
+    "prizerebel": {
+      "enabled": true,
+      "webhookPath": "/webhook/prizerebel"
+    },
+    "cpx": {
+      "enabled": true,
+      "webhookPath": "/webhook/cpx"
+    },
+    "pollfish": {
+      "enabled": true,
+      "webhookPath": "/webhook/pollfish"
+    }
+  }
+}

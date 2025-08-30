@@ -1,0 +1,124 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPXLogger - Multi-Platform Earnings Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h1>CPXLogger Dashboard</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot active"></span>
+                <span id="status-text">System Online</span>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-dollar-sign"></i>
+                <div class="value" id="total-earnings">$0.00</div>
+                <div class="label">Total Earnings</div>
+            </div>
+            
+            <div class="stat-card">
+                <i class="fas fa-bolt"></i>
+                <div class="value" id="total-webhooks">0</div>
+                <div class="label">Webhooks Processed</div>
+            </div>
+            
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="value" id="hourly-rate">$0.00</div>
+                <div class="label">Hourly Rate</div>
+            </div>
+            
+            <div class="stat-card">
+                <i class="fas fa-server"></i>
+                <div class="value" id="active-platforms">0</div>
+                <div class="label">Active Platforms</div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="main-panel">
+                <div class="panel-header">
+                    <h2>Recent Webhooks</h2>
+                    <div class="filter-controls">
+                        <select id="platform-filter">
+                            <option value="all">All Platforms</option>
+                            <option value="bitlabs">BitLabs</option>
+                            <option value="freecash">Freecash</option>
+                            <option value="prizerebel">PrizeRebel</option>
+                            <option value="cpx">CPX</option>
+                            <option value="pollfish">Pollfish</option>
+                        </select>
+                        <button id="refresh-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="logs-container" id="logs-container">
+                    <div class="log-entry">
+                        <div class="log-platform">System</div>
+                        <div class="log-message">Waiting for webhook data...</div>
+                        <div class="log-time">Just now</div>
+                    </div>
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <button id="prev-btn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                    <span id="page-info">Page 1 of 1</span>
+                    <button id="next-btn" disabled>Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Earnings by Platform</h3>
+                    <div class="platform-stats" id="platform-stats">
+                        <!-- Platform stats will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Webhook Endpoint</h3>
+                    <div class="endpoint-info">
+                        <code>POST /webhook</code>
+                        <p>Send webhook data to this endpoint with proper authentication.</p>
+                        <button id="copy-endpoint"><i class="fas fa-copy"></i> Copy URL</button>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>System Health</h3>
+                    <div class="health-stats">
+                        <div class="health-item">
+                            <span>Uptime:</span>
+                            <span id="uptime">0h 0m</span>
+                        </div>
+                        <div class="health-item">
+                            <span>Memory Usage:</span>
+                            <span id="memory-usage">0 MB</span>
+                        </div>
+                        <div class="health-item">
+                            <span>Last Webhook:</span>
+                            <span id="last-webhook">Never</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

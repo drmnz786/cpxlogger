@@ -1,0 +1,36 @@
+{
+  "name": "cpxlogger",
+  "version": "1.0.0",
+  "description": "Multi-platform webhook logger with dashboard for earnings tracking",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "webhook",
+    "logger",
+    "dashboard",
+    "earnings",
+    "tracking",
+    "cpx",
+    "bitlabs",
+    "freecash",
+    "prizerebel"
+  ],
+  "author": "MNZ",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "crypto": "^1.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.6.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
